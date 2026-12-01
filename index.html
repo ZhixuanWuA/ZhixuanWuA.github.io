@@ -512,6 +512,31 @@
     }
     .block-label .emoji { font-size: 1.15rem; }
 
+    .news-list {
+      height: 220px;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: 18px 22px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      scrollbar-color: var(--border-strong) transparent;
+      scrollbar-width: thin;
+    }
+    .news-item {
+      display: grid;
+      grid-template-columns: 150px minmax(0, 1fr);
+      gap: 16px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      color: var(--ink-2);
+      font-size: 0.9rem;
+    }
+    .news-item:first-child { padding-top: 0; }
+    .news-item:last-child { padding-bottom: 0; border-bottom: 0; }
+    .news-date { color: var(--muted); font-weight: 600; }
+
     /* --- 时间线 --- */
     .timeline { position: relative; padding-left: 26px; }
     .timeline::before {
@@ -803,6 +828,7 @@
       .pub-venue .vb { width: auto; }
       .section-title { font-size: 1.45rem; }
       .section-rule { flex-basis: 34px; }
+      .news-item { grid-template-columns: 1fr; gap: 4px; }
     }
   </style>
 
@@ -898,7 +924,7 @@
                 🏫 Beijing University of Posts and Telecommunications
               </span>
             <div>
-              <span class="pill pill--loc">📍 Singapore</span>
+              <span class="pill pill--loc">📍 Beijing</span>
             </div>
 
             <ul class="social" aria-label="Social links">
@@ -923,8 +949,10 @@
             <p>
               I am a PhD candidate at Beijing University of Posts and Telecommunications, supervised by Prof. Cheng Bo
               <span class="detail">(Director, Basic Research Center for Network Services, State Key Laboratory of Networking and Switching Technology)</span>.
-              I am also a visiting Ph.D. student at Nanyang Technological University, working with Assoc. Prof. Soujanya Poria
-              <span class="detail">(DeCLaRe Lab Leader, H-index 88)</span>.
+              I was also a visiting Ph.D. student at Nanyang Technological University, working with Assoc. Prof. Soujanya Poria
+              <span class="detail">(DeCLaRe Lab Leader, H-index 91)</span>.
+              I have also been fortunate to receive continuous guidance from Prof. Nan Ma
+              <span class="detail">(Dean, School of Artificial Intelligence, Beijing University of Technology, CAAI Fellow)</span>.
             </p>
             <p>
               My research lies at the intersection of
@@ -950,16 +978,16 @@
 
               <div class="timeline-item">
                 <div>
-                  <span class="when">Nov 2025 – Present</span>
+                  <span class="when">Dec 2025 – Dec 2026</span>
                   <span class="dot-sep"> · </span>
                   <span class="where">Nanyang Technological University</span>
                 </div>
                 <div class="detail">Visiting Ph.D. Student · supervised by
-                  <a href="https://soujanyaporia.github.io/" target="_blank">Assoc. Prof. Soujanya Poria</a>  (DeCLaRe Lab Leader, H-index 88)
+                  <a href="https://soujanyaporia.github.io/" target="_blank">Assoc. Prof. Soujanya Poria</a>  (DeCLaRe Lab Leader, H-index 91)
                 </div>
               </div>
 
-              <div class="timeline-item">
+              <!-- <div class="timeline-item">
                 <div>
                   <span class="when">Sep 2020 – June 2023</span>
                   <span class="dot-sep"> · </span>
@@ -968,7 +996,7 @@
                 <div class="detail">M.E. · supervised by
                   <a href="https://baike.baidu.com/item/%E9%A9%AC%E6%A5%A0/16836805" target="_blank">Prof. Nan Ma</a>  (Dean, School of Artificial Intelligence, Beijing University of Technology, CAAI Fellow)
                 </div>
-              </div>
+              </div> -->
             </div>
 
             <!-- Research Interests -->
@@ -988,6 +1016,36 @@
               </div>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== News ===== -->
+    <section id="news" class="home-section section">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <span class="emoji">📰</span>
+          <h1 class="section-title">News</h1>
+          <span class="section-rule"></span>
+        </header>
+
+        <div class="news-list reveal" role="region" aria-label="News and updates" tabindex="0">
+          <article class="news-item">
+            <time class="news-date" datetime="2026-12">Dec 2026</time>
+            <span>1 paper accepted to <b>AAAI 2027</b>. Thanks to all our co-authors!</span>
+          </article>
+          <article class="news-item">
+            <time class="news-date" datetime="2026-09">Sep 2026</time>
+            <span><b>Ranked 1st Place</b> at The MARS2 Workshop at ECCV 2026. Congratulations to all!</span>
+          </article>
+          <article class="news-item">
+            <time class="news-date" datetime="2026-08">Aug 2026</time>
+            <span>1 paper accepted to <b>EMNLP 2026</b>. Thanks to all our co-authors!</span>
+          </article>
+          <article class="news-item">
+            <time class="news-date" datetime="2026-08">Aug 2026</time>
+            <span>1 paper accepted to <b>TETCI 2026</b>. Congratulations to Genbao Xu!</span>
+          </article>
         </div>
       </div>
     </section>
@@ -1025,18 +1083,36 @@
           </div>
         </article>
 
+        <!-- AAAI 2027 -->
+        <article class="pub-card reveal">
+          <div class="pub-venue"><span class="vb vb--conf">AAAI 2027</span></div>
+          <div class="pub-body">
+            <a class="pub-title" href="" target="_blank" rel="noopener">
+              From Holistic to Fragment: Coupling Denoising and Visual Hierarchies for Video Question Answering
+            </a>
+            <p class="pub-authors">
+              <span class="me">Zhixuan Wu</span><span class="sep">, </span>Quanxing Zha<span class="sep">, </span>Wenyuan Gu<span class="sep">, </span>Haowen Wang†<span class="sep">, </span>Bo Cheng†</span>
+            </p>
+            <p class="pub-meta">The Forty-First AAAI Conference on Artificial Intelligence (AAAI), 2027.</p>
+            <div class="pub-links">
+              <a class="btn-link" href="" target="_blank" rel="noopener">📄 PDF</a>
+            </div>
+          </div>
+        </article>
+
         <!-- EMNLP 2026 -->
         <article class="pub-card reveal">
           <div class="pub-venue"><span class="vb vb--conf">EMNLP 2026</span></div>
           <div class="pub-body">
-            <div class="pub-title">Learning to Reason Before Masking for Referring Audio-Visual Segmentation</div>
+            <a class="pub-title" href="https://aclanthology.org/2026.emnlp-main.238.pdf" target="_blank" rel="noopener">
+              Learning to Reason Before Masking for Referring Audio-Visual Segmentation</a>
             <p class="pub-authors">
               <span class="me">Zhixuan Wu</span><span class="sep">,</span> Ye Ni<span class="sep">,</span> Yiming Chen<span class="sep">,</span>
               Wenyuan Gu<span class="sep">,</span> Bo Cheng†
             </p>
             <p class="pub-meta">The 2026 Conference on Empirical Methods in Natural Language Processing (EMNLP 2026), 2026.</p>
             <div class="pub-links">
-              <span class="btn-link is-disabled">📄 PDF</span>
+              <a class="btn-link" href="https://aclanthology.org/2026.emnlp-main.238.pdf" target="_blank" rel="noopener">📄 PDF</a>
             </div>
           </div>
         </article>
@@ -1163,7 +1239,7 @@
           <div class="pub-body">
             <div class="pub-title">LC-MVT: Lipschitz Continuous Multi-Scale Attention for Vision Transformers</div>
             <p class="pub-authors">
-              Genbao Xu<span class="sep">,</span> <span class="me">Zhixuan Wu*</span><span class="sep">,</span> Yiheng Han<span class="sep">,</span> Nan Ma†
+              Genbao Xu<span class="sep">,</span> <span class="me">Zhixuan Wu</span><span class="sep">,</span> Yiheng Han<span class="sep">,</span> Nan Ma†
             </p>
             <p class="pub-meta">IEEE Transactions on Emerging Topics in Computational Intelligence (TETCI), 2026.</p>
           </div>
@@ -1232,9 +1308,9 @@
         </div>
 
         <article class="pub-card reveal" style="border-left: 4px solid var(--accent-amber);">
-          <div class="pub-venue"><span class="vb vb--amber">Under Review</span></div>
+          <!-- <div class="pub-venue"><span class="vb vb--amber">Under Review</span></div> -->
           <div class="pub-body">
-            <div class="pub-title">From Holistic to Fragment: Coupling Denoising and Visual Hierarchies for Video Question Answering</div>
+            <div class="pub-title">Not Seen Is Not Absent: Counterfactual Search Auditing for Negative-Evidence Calibration in Video Understanding</div>
           </div>
         </article>
 
@@ -1254,14 +1330,16 @@
           <div class="panel-row">
             <h3>Conference Program Committee</h3>
             <div class="pill-row">
-              <span class="vb vb--conf">ICML 2026</span>
-              <span class="vb vb--conf">AAAI 2026-2027</span>
+              <span class="vb vb--conf">ICML</span>
+              <span class="vb vb--conf">AAAI</span>
             </div>
           </div>
           <div class="panel-row">
             <h3>Journal Reviewer</h3>
             <div class="pill-row">
               <span class="vb vb--journal">IJCV</span>
+              <span class="vb vb--journal">PR</span>
+              <span class="vb vb--journal">ACM TOMM</span>
               <span class="vb vb--journal">Neurocomputing</span>
               <span class="vb vb--journal">IEEE TETCI</span>
               <span class="vb vb--journal">Signal Processing: Image Comm.</span>
