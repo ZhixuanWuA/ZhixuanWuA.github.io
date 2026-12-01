@@ -512,6 +512,31 @@
     }
     .block-label .emoji { font-size: 1.15rem; }
 
+    .news-list {
+      height: 220px;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: 18px 22px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      scrollbar-color: var(--border-strong) transparent;
+      scrollbar-width: thin;
+    }
+    .news-item {
+      display: grid;
+      grid-template-columns: 150px minmax(0, 1fr);
+      gap: 16px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      color: var(--ink-2);
+      font-size: 0.9rem;
+    }
+    .news-item:first-child { padding-top: 0; }
+    .news-item:last-child { padding-bottom: 0; border-bottom: 0; }
+    .news-date { color: var(--muted); font-weight: 600; }
+
     /* --- 时间线 --- */
     .timeline { position: relative; padding-left: 26px; }
     .timeline::before {
@@ -797,6 +822,7 @@
       .pub-venue .vb { width: auto; }
       .section-title { font-size: 1.45rem; }
       .section-rule { flex-basis: 34px; }
+      .news-item { grid-template-columns: 1fr; gap: 4px; }
     }
   </style>
 
@@ -892,7 +918,7 @@
                 🏫 北京邮电大学
               </span>
             <div>
-              <span class="pill pill--loc">📍 新加坡</span>
+              <span class="pill pill--loc">📍 北京</span>
             </div>
 
             <ul class="social" aria-label="Social links">
@@ -917,8 +943,9 @@
             <p>
               我目前是北京邮电大学的博士研究生，导师为程渤教授
               <span class="detail">（网络与交换技术国家重点实验室基础研究中心主任）</span>。
-              同时，我也是新加坡南洋理工大学的联合培养博士研究生，合作导师为 Soujanya Poria 副教授
-              <span class="detail">（DeCLaRe Lab 负责人，H-index 88）</span>。
+              在博士期间，我曾是新加坡南洋理工大学的联合培养博士研究生，合作导师为 Soujanya Poria 副教授
+              <span class="detail">（DeCLaRe Lab 负责人，H-index 91）</span>。
+              我还幸运地一直得到马楠教授<span class="detail">（北京工业大学人工智能学院院长、中国人工智能学会会士）</span>的指导。
             </p>
             <p>
               我的研究方向主要是
@@ -943,16 +970,16 @@
 
               <div class="timeline-item">
                 <div>
-                  <span class="when">2025年11月 – 至今</span>
+                  <span class="when">2025年12月 – 2026年12月</span>
                   <span class="dot-sep"> · </span>
                   <span class="where">新加坡南洋理工大学</span>
                 </div>
                 <div class="detail">联合培养博士研究生 · 导师：
-                  <a href="https://soujanyaporia.github.io/" target="_blank">Soujanya Poria 副教授</a>（DeCLaRe Lab 负责人，H-index 88）
+                  <a href="https://soujanyaporia.github.io/" target="_blank">Soujanya Poria 副教授</a>（DeCLaRe Lab 负责人，H-index 91）
                 </div>
               </div>
 
-              <div class="timeline-item">
+              <!-- <div class="timeline-item">
                 <div>
                   <span class="when">2020年9月 – 2023年6月</span>
                   <span class="dot-sep"> · </span>
@@ -961,7 +988,7 @@
                 <div class="detail">硕士研究生 · 导师：
                   <a href="https://baike.baidu.com/item/%E9%A9%AC%E6%A5%A0/16836805" target="_blank">马楠 教授</a>（北京工业大学人工智能学院院长，中国人工智能学会会士）
                 </div>
-              </div>
+              </div> -->
             </div>
 
             <!-- Research Interests -->
@@ -981,6 +1008,40 @@
               </div>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 新闻 ===== -->
+    <section id="news" class="home-section section">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <span class="emoji">📰</span>
+          <h1 class="section-title">新闻</h1>
+          <span class="section-rule"></span>
+        </header>
+
+        <div class="news-list reveal" role="region" aria-label="新闻动态" tabindex="0">
+          <article class="news-item">
+            <time class="news-date" datetime="2026-12">2026年12月</time>
+            <span>1篇论文被<b>AAAI 2027</b>录用。 感谢所有作者的贡献!</span>
+          </article>
+          <article class="news-item">
+            <time class="news-date" datetime="2026-11">2026年11月</time>
+            <span>第十五届“挑战杯”中国大学生创业计划竞赛荣获<b>特等奖</b>。 恭喜所有指导教师和队员!</span>
+          </article>
+          <article class="news-item">
+            <time class="news-date" datetime="2026-09">2026年9月</time>
+            <span>ECCV 2026 Workshop MARS挑战赛时序定位赛道荣获<b>第一</b>。祝贺所有参与者!</span>
+          </article>
+          <article class="news-item">
+            <time class="news-date" datetime="2026-08">2026年8月</time>
+            <span>1篇论文被<b>EMNLP 2026</b>录用。 感谢所有作者的贡献!</span>
+          </article>
+          <article class="news-item">
+            <time class="news-date" datetime="2026-08">2026年8月</time>
+            <span>1篇论文被<b>TETCI 2026</b>录用。 恭喜Genbao Xu同学!</span>
+          </article>
         </div>
       </div>
     </section>
@@ -1014,11 +1075,30 @@
           </div>
         </article>
 
+        <!-- AAAI 2027 -->
+        <article class="pub-card reveal">
+          <div class="pub-venue"><span class="vb vb--conf">AAAI 2027</span></div>
+          <div class="pub-body">
+            <a class="pub-title" href="" target="_blank" rel="noopener">
+              From Holistic to Fragment: Coupling Denoising and Visual Hierarchies for Video Question Answering
+            </a>
+            <p class="pub-title-zh">从整体到片段：基于生成式去噪与层次化表征耦合的视频问题回答</p>
+            <p class="pub-authors">
+              <span class="me">Zhixuan Wu</span><span class="sep">, </span>Quanxing Zha<span class="sep">, </span>Wenyuan Gu<span class="sep">, </span>Haowen Wang†<span class="sep">, </span>Bo Cheng†</span>
+            </p>
+            <p class="pub-meta">The Forty-First AAAI Conference on Artificial Intelligence (AAAI), 2027.</p>
+            <div class="pub-links">
+              <a class="btn-link" href="" target="_blank" rel="noopener">📄 PDF</a>
+            </div>
+          </div>
+        </article>
+
         <!-- EMNLP 2026 -->
         <article class="pub-card reveal">
           <div class="pub-venue"><span class="vb vb--conf">EMNLP 2026</span></div>
           <div class="pub-body">
-            <div class="pub-title">Learning to Reason Before Masking for Referring Audio-Visual Segmentation</div>
+            <a class="pub-title" href="https://aclanthology.org/2026.emnlp-main.238.pdf" target="_blank" rel="noopener">
+              Learning to Reason Before Masking for Referring Audio-Visual Segmentation</a>
             <p class="pub-title-zh">面向复杂多模态推理的音视频指代分割</p>
             <p class="pub-authors">
               <span class="me">Zhixuan Wu</span><span class="sep">,</span> Ye Ni<span class="sep">,</span> Yiming Chen<span class="sep">,</span>
@@ -1026,7 +1106,7 @@
             </p>
             <p class="pub-meta">The 2026 Conference on Empirical Methods in Natural Language Processing (EMNLP 2026), 2026.</p>
             <div class="pub-links">
-              <span class="btn-link is-disabled">📄 PDF</span>
+              <a class="btn-link" href="https://aclanthology.org/2026.emnlp-main.238.pdf" target="_blank" rel="noopener">📄 PDF</a>
             </div>
           </div>
         </article>
@@ -1160,7 +1240,7 @@
             <div class="pub-title">LC-MVT: Lipschitz Continuous Multi-Scale Attention for Vision Transformers</div>
             <p class="pub-title-zh">LC-MVT：面向视觉Transformer的Lipschitz连续多尺度注意力</p>
             <p class="pub-authors">
-              Genbao Xu<span class="sep">,</span> <span class="me">Zhixuan Wu*</span><span class="sep">,</span> Yiheng Han<span class="sep">,</span> Nan Ma†
+              Genbao Xu<span class="sep">,</span> <span class="me">Zhixuan Wu</span><span class="sep">,</span> Yiheng Han<span class="sep">,</span> Nan Ma†
             </p>
             <p class="pub-meta">IEEE Transactions on Emerging Topics in Computational Intelligence (TETCI), 2026.</p>
           </div>
@@ -1185,6 +1265,7 @@
             </div>
           </div>
         </article>
+
 
         <!-- Sci. China Inf. Sci. 2021 -->
         <article class="pub-card reveal">
@@ -1232,9 +1313,9 @@
         </div>
 
         <article class="pub-card reveal" style="border-left: 4px solid var(--accent-amber);">
-          <div class="pub-venue"><span class="vb vb--amber">审稿中</span></div>
+          <!-- <div class="pub-venue"><span class="vb vb--amber">Under Review</span></div> -->
           <div class="pub-body">
-            <div class="pub-title">From Holistic to Fragment: Coupling Denoising and Visual Hierarchies for Video Question Answering</div>
+            <div class="pub-title">Not Seen Is Not Absent: Counterfactual Search Auditing for Negative-Evidence Calibration in Video Understanding</div>
           </div>
         </article>
       </div>
@@ -1253,14 +1334,16 @@
           <div class="panel-row">
             <h3>会议程序委员会</h3>
             <div class="pill-row">
-              <span class="vb vb--conf">ICML 2026</span>
-              <span class="vb vb--conf">AAAI 2026-2027</span>
+              <span class="vb vb--conf">ICML</span>
+              <span class="vb vb--conf">AAAI</span>
             </div>
           </div>
           <div class="panel-row">
             <h3>期刊审稿人</h3>
             <div class="pill-row">
               <span class="vb vb--journal">IJCV</span>
+              <span class="vb vb--journal">PR</span>
+              <span class="vb vb--journal">ACM TOMM</span>
               <span class="vb vb--journal">Neurocomputing</span>
               <span class="vb vb--journal">IEEE TETCI</span>
               <span class="vb vb--journal">Signal Processing: Image Comm.</span>
@@ -1302,6 +1385,17 @@
             </div>
 
             <!-- 3 -->
+            <div class="award">
+              <div>
+                <a class="award-name" href="https://baijiahao.baidu.com/s?id=1881739348455267129&wfr=spider&for=pc" target="_blank">特等奖</a>
+                <a class="where-badge" href="https://baike.baidu.com/item/%E7%AC%AC%E5%8D%81%E4%BA%94%E5%B1%8A%E2%80%9C%E6%8C%91%E6%88%98%E6%9D%AF%E2%80%9D%E4%B8%AD%E5%9B%BD%E5%A4%A7%E5%AD%A6%E7%94%9F%E5%88%9B%E4%B8%9A%E8%AE%A1%E5%88%92%E7%AB%9E%E8%B5%9B/67265665" target="_blank">第十五届“挑战杯”中国大学生创业计划竞赛</a>
+              </div>
+              <div class="award-desc">
+                <a href="https://m.bjnews.com.cn/detail/1793711712169951.html?shareuser=154097279612706&share_type=1" target="_blank">极通"ExtremeLink"一零基础设施依赖的智能应急通信领航者</a>
+              </div>
+            </div>
+
+            <!-- 4 -->
             <div class="award">
               <div>
                 <a class="award-name" href="https://github.com/ZhixuanWuA/MARS2-Workshop-at-ECCV-2026_PTer-ya/tree/main" target="_blank">排名第四</a>
